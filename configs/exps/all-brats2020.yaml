@@ -1,0 +1,44 @@
+# @package exps
+
+comment: null
+max_epochs: &max_epochs 300
+n_folds: 5
+run_only_one_folder: false
+patch_size: &patch_size [128, 128, 128]
+device: [0]
+ckpt_save_dir: './model_outputs/ckpts'
+
+training:
+  monitor: val_mean_dice
+  patience: 50
+  plm:
+    _target_: plms.BraTS2020PLM
+    optim:
+      max_epochs: *max_epochs
+      warmup_epochs: 10
+      hold_epochs: null
+      lr: 2e-4
+      weight_decay: 1e-5
+    val_roi: *patch_size
+    sw_batch_size: &sw_batch_size 24
+
+inference:
+  metrics: Dice_Mean
+  get_max: True
+  ckpt_path: './model_outputs/ckpts'
+  output_folder: './model_outputs/inference_outputs'
+  output_postfix: 'seg'
+  output_ext: 'nii.gz'
+  sliding_window_infer:
+    roi_size: *patch_size
+    sw_batch_size: *sw_batch_size
+
+train_dataloader:
+  cache_rate: 1.0
+  batch_size: 2
+  num_workers: 24
+
+val_dataloader:
+  cache_rate: 1.0
+  batch_size: 1
+  num_workers: 8

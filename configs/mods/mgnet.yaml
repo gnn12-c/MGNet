@@ -1,0 +1,15 @@
+# @package mods
+
+name: mgnet
+
+# for brats 2020
+instance:
+  _target_: 'models.mgnet.unet.get_unet_brats2020'
+  in_channels: 4
+  num_classes: 3
+
+# for acdc
+#instance:
+#  _target_: 'models.mgnet.unet.get_unet_acdc'
+#  in_channels: 1
+#  num_classes: 4

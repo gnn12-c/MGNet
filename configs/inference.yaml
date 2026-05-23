@@ -1,0 +1,8 @@
+defaults:
+  - data: brats2020
+  - mods: nast_unet
+  - exps: all-brats2020
+  - _self_
+
+seed: 42
+wnb_project: sci4

@@ -1,0 +1,25 @@
+# @package data
+
+name: brats2020
+format: b2nd
+task:
+  type: segmentation
+  in_channels: 4
+  out_channels: 3
+
+image_key: image
+label_key: label
+
+train_image_path: ''
+train_label_path: ''
+test_image_path: ''
+test_label_path: ''
+
+transforms:
+  val:
+    _target_: data.brats2020.get_val_transform
+  train:
+    _target_: data.brats2020.get_train_transform
+
+metrics_calculator:
+  _target_: metrics.tumor.TumorMetrics
